@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Objective Autonomous Drone Fleet Mission Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<header>
+  <h1>Multi-Objective Autonomous Drone Fleet Mission Planning Simulator</h1>
+  <span class="sub">2D virtual grid &middot; multi-objective assignment + routing &middot; live re-planning</span>
+</header>
+
+<div class="wrap">
+  <!-- LEFT: MAP -->
+  <div class="card">
+    <div class="toolbar">
+      <button id="btnReplan" class="primary">Re-plan</button>
+      <button id="btnPlay">&#9654; Play routes</button>
+      <button id="btnView">View: Optimised &#10227;</button>
+      <button id="btnScenario">&#9889; Judge scenario (urgent task + blocked route)</button>
+      <button id="btnReset" class="danger">Reset world</button>
+    </div>
+    <div class="toolbar">
+      <span class="muted">Click tool:</span>
+      <button class="tool active" data-mode="idle">Select</button>
+      <button class="tool" data-mode="task">Add task</button>
+      <button class="tool" data-mode="block">Block zone (drag)</button>
+      <label class="chk">Sensor of new task:
+        <select id="newSensor">
+          <option value="any">any</option>
+          <option value="optical">optical</option>
+          <option value="thermal">thermal</option>
+          <option value="lidar">lidar</option>
+        </select>
+      </label>
+      <label class="chk">Priority
+        <select id="newPriority">
+          <option value="1">1</option><option value="2">2</option>
+          <option value="3" selected>3</option><option value="4">4</option>
+          <option value="5">5 (urgent)</option>
+        </select>
+      </label>
+    </div>
+    <canvas id="map" width="900" height="900"></canvas>
+    <div class="status" id="mapStatus">Loading&hellip;</div>
+  </div>
+
+  <!-- RIGHT: PANELS -->
+  <div>
+    <div class="card" style="margin-bottom:12px">
+      <h2>Objective comparison</h2>
+      <div class="metrics-big" id="metricBig"></div>
+      <table id="cmpTable"></table>
+      <div class="small" id="plannerNote" style="margin-top:6px"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <h2>Conflicts &amp; resolution</h2>
+      <div id="conflictSummary" class="small"></div>
+      <ul class="clean" id="conflictList"></ul>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <h2>Fleet (battery reduces range &rarr; triggers re-plan)</h2>
+      <div id="dronePanel"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <h2>Tasks</h2>
+      <div id="taskPanel"></div>
+    </div>
+
+    <div class="card">
+      <h2>How it works</h2>
+      <div class="small">
+        <b>Planner (optimised):</b> weighted-sum multi-objective evolutionary search
+        (population + crossover + mutation) using a vehicle-routing heuristic
+        (nearest-neighbour + 2-opt TSP per drone) and cached A* paths on a raster grid.<br>
+        <b>Baseline:</b> greedy nearest-task assignment.<br>
+        <b>Objectives:</b> priority-weighted coverage, makespan, energy, constraint
+        violations, separation violations. Conflicts are resolved by holding the
+        lower-priority drone. &nbsp;<b>Backend:</b> Flask + <code>optimizer/</code> package.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
