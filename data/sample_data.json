@@ -1,0 +1,24 @@
+{
+  "depot": { "x": 50, "y": 50 },
+  "minSep": 7,
+  "drones": [
+    { "name": "D1", "sensor": "optical", "speed": 16, "baseRange": 205, "energyRate": 0.90, "battery": 100, "color": "#38bdf8" },
+    { "name": "D2", "sensor": "thermal", "speed": 12, "baseRange": 180, "energyRate": 1.15, "battery": 100, "color": "#fb7185" },
+    { "name": "D3", "sensor": "lidar",   "speed": 13, "baseRange": 175, "energyRate": 1.05, "battery": 100, "color": "#a3e635" },
+    { "name": "D4", "sensor": "optical", "speed": 14, "baseRange": 195, "energyRate": 0.95, "battery": 100, "color": "#c084fc" }
+  ],
+  "tasks": [
+    { "id": "T1", "x": 70, "y": 20, "priority": 5, "sensor": "optical" },
+    { "id": "T2", "x": 30, "y": 75, "priority": 3, "sensor": "thermal" },
+    { "id": "T3", "x": 85, "y": 60, "priority": 4, "sensor": "lidar"   },
+    { "id": "T4", "x": 50, "y": 45, "priority": 2, "sensor": "optical" },
+    { "id": "T5", "x": 20, "y": 30, "priority": 3, "sensor": "any"     },
+    { "id": "T6", "x": 65, "y": 80, "priority": 4, "sensor": "thermal" },
+    { "id": "T7", "x": 45, "y": 15, "priority": 1, "sensor": "lidar"   },
+    { "id": "T8", "x": 90, "y": 35, "priority": 2, "sensor": "any"     }
+  ],
+  "zones": [
+    { "type": "circle", "x": 58, "y": 64, "r": 9 },
+    { "type": "rect",   "x": 28, "y": 26, "w": 24, "h": 14 }
+  ]
+}
